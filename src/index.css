@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-church-cream text-church-blue font-sans antialiased;
+        overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-serif;
+    }
+
+    ::selection {
+        @apply bg-church-gold text-white;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        @apply bg-church-blue/10;
+    }
+    ::-webkit-scrollbar-thumb {
+        @apply bg-church-gold rounded-full;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-church-gold-dark;
+    }
+}
+
+@layer components {
+    .container-custom {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .section-padding {
+        @apply py-16 md:py-24 lg:py-32;
+    }
+
+    .heading-gold {
+        @apply text-church-gold font-serif;
+    }
+
+    .heading-blue {
+        @apply text-church-blue font-serif;
+    }
+
+    .text-gold-gradient {
+        @apply bg-gradient-to-r from-church-gold via-church-gold-light to-church-gold bg-clip-text text-transparent;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center gap-2 px-6 py-3 bg-church-gold text-white font-semibold rounded-lg 
+               hover:bg-church-gold-dark transition-all duration-300 transform hover:scale-105 
+               shadow-lg hover:shadow-church-gold/30;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center gap-2 px-6 py-3 border-2 border-church-gold text-church-gold 
+               font-semibold rounded-lg hover:bg-church-gold hover:text-white transition-all duration-300 
+               transform hover:scale-105;
+    }
+
+    .card-hover {
+        @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
+    }
+
+    .gold-border {
+        @apply border-b-4 border-church-gold;
+    }
+
+    .gold-accent {
+        @apply w-20 h-1 bg-church-gold rounded-full mx-auto;
+    }
+}
+
+/* Framer Motion fade-in helper */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
