@@ -85,10 +85,10 @@ const Footer = () => {
                         </p>
                         <div className="mt-4 flex flex-col gap-1 text-sm">
                             <a href="tel:08036638190" className="hover:text-church-gold transition-colors">
-                                📞 0803 663 8190
+                                📞 07070043359, 09058609746
                             </a>
                             <a href="mailto:inspirationgraceministry@gmail.com" className="hover:text-church-gold transition-colors">
-                                ✉️ inspirationgraceministry@gmail.com
+                                ✉️ info@inspirationgraceministry.com
                             </a>
                         </div>
                     </div>

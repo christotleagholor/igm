@@ -62,20 +62,20 @@ const Contact = () => {
         {
             icon: FaPhone,
             label: 'Phone',
-            value: '0803 663 8190',
-            link: 'tel:08036638190',
+            value: '07070043359',
+            link: 'tel:07070043359',
         },
         {
             icon: FaWhatsapp,
             label: 'WhatsApp',
-            value: '0707 004 3359',
-            link: 'https://wa.me/2347070043359',
+            value: '09058609746',
+            link: 'https://wa.me/2349058609746',
         },
         {
             icon: FaEnvelope,
             label: 'Email',
-            value: 'inspirationgraceministry@gmail.com',
-            link: 'mailto:inspirationgraceministry@gmail.com',
+            value: 'info@inspirationgraceministry.com',
+            link: 'mailto:info@inspirationgraceministry.com',
         },
         {
             icon: FaClock,

@@ -80,7 +80,7 @@ const Hero = () => {
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm text-white/60">
                         <span>📍 No. 3 Church Street, Ibolaji, Port Harcourt</span>
                         <span className="hidden sm:inline">•</span>
-                        <span>📞 0803 663 8190</span>
+                        <span>📞 07070043359, 09058609746</span>
                     </div>
 
                     <motion.div
