@@ -1,6 +1,9 @@
 import React, { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FaTimes, FaCross, FaClock, FaPray, FaHands } from 'react-icons/fa'
+import { 
+    FaTimes, FaCross, FaClock, FaPray, FaHands, 
+    FaExternalLinkAlt, FaShoppingBag 
+} from 'react-icons/fa'
 
 const OpeningSoonModal = ({ title, onClose }) => {
     useEffect(() => {
@@ -16,6 +19,9 @@ const OpeningSoonModal = ({ title, onClose }) => {
         if (e.target === e.currentTarget) onClose()
     }
 
+    // Check if this is the Store (which is now live)
+    const isStoreLive = title.includes('Store')
+
     const getIcon = () => {
         if (title.includes('Bookshop')) return '📖'
         if (title.includes('Store')) return '🛍️'
@@ -29,7 +35,7 @@ const OpeningSoonModal = ({ title, onClose }) => {
             return 'Our online bookshop is being stocked with spirit-filled resources. We\'ll notify you when it\'s ready!'
         }
         if (title.includes('Store')) {
-            return 'The IGM store will feature merchandise, foreign perfume, ministry resources, and more. Stay tuned for the grand opening!'
+            return 'Welcome to the IGM Store! Discover spirit-filled merchandise, foreign perfumes, ministry resources, and more. Click below to explore and shop with us today.'
         }
         if (title.includes('Deliverance')) {
             return 'The Deliverance Academy is being prepared to equip believers with spiritual authority. Classes will begin soon!'
@@ -38,6 +44,15 @@ const OpeningSoonModal = ({ title, onClose }) => {
             return 'Our retreat center at the new permanent site is under development. A place of rest, prayer, and encounter awaits!'
         }
         return 'We\'re working hard to bring this to you. Please check back soon!'
+    }
+
+    const getStoreUrl = () => {
+        return 'https://store.inspirationgraceministry.com'
+    }
+
+    const handleStoreClick = () => {
+        window.open(getStoreUrl(), '_blank', 'noopener,noreferrer')
+        onClose()
     }
 
     return (
@@ -77,31 +92,70 @@ const OpeningSoonModal = ({ title, onClose }) => {
 
                         {/* Title */}
                         <h3 className="text-2xl font-serif font-bold text-church-blue">
-                            {title}
+                            {isStoreLive ? 'IGM Store is Now Open!' : title}
                         </h3>
 
                         {/* Gold divider */}
                         <div className="w-16 h-0.5 bg-church-gold mx-auto my-4" />
+
+                        {/* Live badge for Store */}
+                        {isStoreLive && (
+                            <div className="inline-flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                LIVE NOW
+                            </div>
+                        )}
 
                         {/* Message */}
                         <p className="text-church-blue/70 text-sm leading-relaxed">
                             {getMessage()}
                         </p>
 
-                        {/* Prayer hands icon */}
-                        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-church-gold/60">
-                            <FaPray />
-                            <span>We\'re praying for this ministry</span>
-                            <FaHands />
-                        </div>
+                        {/* Prayer hands icon (only for coming soon items) */}
+                        {!isStoreLive && (
+                            <div className="mt-6 flex items-center justify-center gap-2 text-xs text-church-gold/60">
+                                <FaPray />
+                                <span>May the Lord continue to bless you</span>
+                                <FaHands />
+                            </div>
+                        )}
 
-                        {/* CTA button */}
-                        <button
-                            onClick={onClose}
-                            className="mt-6 px-8 py-2.5 bg-church-gold text-white font-semibold rounded-full hover:bg-church-gold-dark transition-all duration-300 shadow-lg hover:shadow-church-gold/30 text-sm"
-                        >
-                            Got it, thanks!
-                        </button>
+                        {/* Feature highlights for Store */}
+                        {isStoreLive && (
+                            <div className="mt-5 grid grid-cols-3 gap-2 text-xs">
+                                <div className="bg-church-cream/60 rounded-lg py-2 px-1">
+                                    <div className="text-lg">👕</div>
+                                    <p className="text-church-blue/70 font-medium mt-1">Merch</p>
+                                </div>
+                                <div className="bg-church-cream/60 rounded-lg py-2 px-1">
+                                    <div className="text-lg">🌸</div>
+                                    <p className="text-church-blue/70 font-medium mt-1">Perfumes</p>
+                                </div>
+                                <div className="bg-church-cream/60 rounded-lg py-2 px-1">
+                                    <div className="text-lg">📚</div>
+                                    <p className="text-church-blue/70 font-medium mt-1">Resources</p>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* CTA button — changes based on Store status */}
+                        {isStoreLive ? (
+                            <button
+                                onClick={handleStoreClick}
+                                className="mt-6 inline-flex items-center gap-2 px-8 py-3 bg-church-gold text-white font-semibold rounded-full hover:bg-church-gold-dark transition-all duration-300 shadow-lg hover:shadow-church-gold/30 text-sm group"
+                            >
+                                <FaShoppingBag className="text-xs" />
+                                Visit the Store
+                                <FaExternalLinkAlt className="text-xs group-hover:translate-x-1 transition-transform" />
+                            </button>
+                        ) : (
+                            <button
+                                onClick={onClose}
+                                className="mt-6 px-8 py-2.5 bg-church-gold text-white font-semibold rounded-full hover:bg-church-gold-dark transition-all duration-300 shadow-lg hover:shadow-church-gold/30 text-sm"
+                            >
+                                Got it, thanks!
+                            </button>
+                        )}
 
                         {/* Cross watermark */}
                         <div className="absolute -bottom-8 -right-8 text-church-gold/5 text-7xl">
