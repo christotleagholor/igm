@@ -78,9 +78,9 @@ const Hero = () => {
                     </p>
 
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm text-white/60">
-                        <span>📍 No. 3 Church Street, Ibolaji, Port Harcourt</span>
+                        <span>📍 No.7 2nd Close, By Iboloji Estate, Rumuigbo, Port Harcourt</span>
                         <span className="hidden sm:inline">•</span>
-                        <span>📞 07070043359, 09058609746</span>
+                        <span>📞 07070043359</span>
                     </div>
 
                     <motion.div

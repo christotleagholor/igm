@@ -56,7 +56,7 @@ const Contact = () => {
         {
             icon: FaMapMarkerAlt,
             label: 'Address',
-            value: 'No. 3 Church Street, Ibolaji, Port Harcourt, Rivers State, Nigeria',
+            value: 'No.7, 2nd Close, By Iboloji Estate, Rumuigbo, Port Harcourt, Rivers State, Nigeria',
             link: 'https://maps.google.com/?q=No.+3+Church+Street+Ibolaji+Port+Harcourt',
         },
         {
@@ -67,9 +67,9 @@ const Contact = () => {
         },
         {
             icon: FaWhatsapp,
-            label: 'WhatsApp',
-            value: '09058609746',
-            link: 'https://wa.me/2349058609746',
+            label: 'Prayer',
+            value: '08036638190',
+            link: 'tel:08036638190',
         },
         {
             icon: FaEnvelope,
