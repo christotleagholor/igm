@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { FaArrowRight, FaBuilding, FaChurch, FaHands, FaPray, FaCross } from 'react-icons/fa'
-import church from '../assets/building.jpg'  
+import { FaArrowRight, FaBuilding, FaChurch, FaHands, FaPray, FaCross, FaMapMarkerAlt } from 'react-icons/fa'
+import church from '../assets/building.jpg'
 
 const NewSite = () => {
     useEffect(() => {
@@ -35,14 +35,14 @@ const NewSite = () => {
 
             <div className="container-custom relative z-10">
                 <div className="fade-in-section text-center mb-12">
-                    <span className="text-church-gold font-semibold text-sm uppercase tracking-widest">A New Chapter</span>
+                    <span className="text-church-gold font-semibold text-sm uppercase tracking-widest">A New Chapter Begins</span>
                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white mt-2">
-                        See What God Has Done
+                        We Are Now on Our New Site
                     </h2>
                     <div className="gold-accent mt-4" />
                     <p className="mt-6 text-white/70 max-w-2xl mx-auto">
-                        We are moving to our permanent site! A place of worship, healing, and
-                        community impact. Come and see what the Lord has done for us.
+                        The Lord has done great things for us! We have moved to our permanent site —
+                        a place of worship, healing, and community impact. Come and worship with us.
                     </p>
                 </div>
 
@@ -57,7 +57,7 @@ const NewSite = () => {
                     <div className="relative w-full aspect-[16/9] md:aspect-[21/9] bg-church-blue/50">
                         <img
                             src={church}
-                            alt="IGM Permanent Site - See What God Has Done"
+                            alt="IGM New Permanent Site"
                             className="w-full h-full object-cover"
                             loading="lazy"
                         />
@@ -67,15 +67,16 @@ const NewSite = () => {
                                 <div className="flex flex-wrap items-center gap-4 justify-between">
                                     <div>
                                         <h3 className="text-2xl md:text-3xl font-serif font-bold text-white">
-                                            Our Permanent Site
+                                            Our New Home
                                         </h3>
                                         <p className="text-white/70 text-sm md:text-base mt-1">
                                             A place of worship, healing, and community
                                         </p>
                                     </div>
-                                    <div className="flex items-center gap-2 bg-church-gold/20 backdrop-blur-sm border border-church-gold/30 rounded-full px-4 py-2">
-                                        <FaCross className="text-church-gold" />
-                                        <span className="text-church-gold font-medium text-sm">Coming Soon</span>
+                                    <div className="flex items-center gap-2 bg-green-500/20 backdrop-blur-sm border border-green-400/40 rounded-full px-4 py-2">
+                                        <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                                        <FaCross className="text-green-300" />
+                                        <span className="text-green-300 font-medium text-sm">Now Open</span>
                                     </div>
                                 </div>
                             </div>
@@ -95,17 +96,17 @@ const NewSite = () => {
                         {
                             icon: FaBuilding,
                             title: 'Modern Sanctuary',
-                            desc: 'A state-of-the-art worship center with seating for over 1000 people.',
+                            desc: 'Our state-of-the-art worship center welcomes over 1000 worshippers every service.',
                         },
                         {
                             icon: FaHands,
                             title: 'Community Hub',
-                            desc: 'A place for outreach, counseling, and community development programs.',
+                            desc: 'A place for outreach, counseling, and community development programs — now active.',
                         },
                         {
                             icon: FaPray,
                             title: 'Prayer & Retreat',
-                            desc: 'Dedicated spaces for prayer, conferences, and spiritual retreats.',
+                            desc: 'Dedicated spaces for prayer, conferences, and spiritual retreats, ready to serve you.',
                         },
                     ].map((item, index) => (
                         <motion.div
@@ -129,7 +130,7 @@ const NewSite = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: 0.6 }}
-                    className="mt-12 text-center"
+                    className="mt-12 flex flex-wrap items-center justify-center gap-4"
                 >
                     <a
                         href="#contact"
@@ -141,6 +142,17 @@ const NewSite = () => {
                     >
                         Partner With Us
                         <FaArrowRight />
+                    </a>
+                    <a
+                        href="#contact"
+                        onClick={(e) => {
+                            e.preventDefault()
+                            document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
+                        }}
+                        className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-church-gold text-white font-semibold hover:bg-church-gold-dark transition-all duration-300 shadow-lg hover:shadow-church-gold/30"
+                    >
+                        <FaMapMarkerAlt />
+                        Visit Us
                     </a>
                 </motion.div>
             </div>

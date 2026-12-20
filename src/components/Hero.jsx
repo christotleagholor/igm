@@ -30,17 +30,21 @@ const Hero = () => {
             ref={heroRef}
             className="relative min-h-screen flex items-center justify-center overflow-hidden"
         >
-            {/* Background Image with Overlay */}
+            {/* Background Image with heavier dark overlay */}
             <div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
                 style={{
                     backgroundImage: `url(${heroImage})`,
                     backgroundPosition: 'center 30%',
+                    filter: 'brightness(0.45) saturate(1.1)',
                 }}
             >
-                {/* Fallback gradient if image doesn't load */}
-                <div className="absolute inset-0 bg-gradient-to-b from-church-blue/70 via-church-blue/60 to-church-blue/80" />
-                <div className="absolute inset-0 bg-gradient-to-t from-church-blue/90 via-transparent to-church-blue/30" />
+                {/* Primary dark wash — deeper than before */}
+                <div className="absolute inset-0 bg-gradient-to-b from-church-blue/85 via-church-blue/75 to-church-blue/90" />
+                {/* Bottom-heavy fade to anchor content */}
+                <div className="absolute inset-0 bg-gradient-to-t from-church-blue via-church-blue/40 to-church-blue/30" />
+                {/* Subtle radial vignette to pull focus to center text */}
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_35%,_rgba(10,20,45,0.55)_100%)]" />
             </div>
 
             {/* Animated gold overlay lines */}
@@ -65,19 +69,19 @@ const Hero = () => {
                         <span>Welcome to IGM</span>
                     </div>
 
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
                         Inspiration Grace
                         <br />
                         <span className="text-gold-gradient">Ministry</span>
                     </h1>
 
-                    <p className="mt-4 text-lg md:text-xl text-white/80 max-w-2xl mx-auto font-light">
+                    <p className="mt-4 text-lg md:text-xl text-white/90 max-w-2xl mx-auto font-light drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
                         A Place of <span className="text-church-gold font-medium">Worship</span>,{' '}
                         <span className="text-church-gold font-medium">Healing</span>, and{' '}
                         <span className="text-church-gold font-medium">Transformation</span>
                     </p>
 
-                    <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm text-white/60">
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm text-white/75">
                         <span>📍 No. 7 Iboloji housing Estate Road, Rumuigbo, Opposit MCC, Port Harcourt Rivers State, Nigeria</span>
                         <span className="hidden sm:inline">•</span>
                         <span>📞 07070043359</span>
