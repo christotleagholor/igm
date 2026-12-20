@@ -19,8 +19,10 @@ const OpeningSoonModal = ({ title, onClose }) => {
         if (e.target === e.currentTarget) onClose()
     }
 
-    // Check if this is the Store (which is now live)
+    // ✅ Live items: Store + Deliverance Academy
     const isStoreLive = title.includes('Store')
+    const isDeliveranceLive = title.includes('Deliverance')
+    const isLive = isStoreLive || isDeliveranceLive
 
     const getIcon = () => {
         if (title.includes('Bookshop')) return '📖'
@@ -38,7 +40,7 @@ const OpeningSoonModal = ({ title, onClose }) => {
             return 'Welcome to the IGM Store! Discover spirit-filled merchandise, foreign perfumes, ministry resources, and more. Click below to explore and shop with us today.'
         }
         if (title.includes('Deliverance')) {
-            return 'The Deliverance Academy is being prepared to equip believers with spiritual authority. Classes will begin soon!'
+            return 'The Deliverance Academy is now live! Equip yourself with spiritual authority, deepen your understanding of deliverance ministry, and register today to begin your journey.'
         }
         if (title.includes('Retreat')) {
             return 'Our retreat center at the new permanent site is under development. A place of rest, prayer, and encounter awaits!'
@@ -47,12 +49,35 @@ const OpeningSoonModal = ({ title, onClose }) => {
     }
 
     const getStoreUrl = () => {
-        return 'https://store.inspirationgraceministry.com'
+        return '#'
+    }
+
+    const getDeliveranceAcademyUrl = () => {
+        return 'https://igmsod.com/'
     }
 
     const handleStoreClick = () => {
         window.open(getStoreUrl(), '_blank', 'noopener,noreferrer')
         onClose()
+    }
+
+    const handleDeliveranceClick = () => {
+        window.open(getDeliveranceAcademyUrl(), '_blank', 'noopener,noreferrer')
+        onClose()
+    }
+
+    // Title shown in the modal
+    const getDisplayTitle = () => {
+        if (isStoreLive) return 'IGM Store is Now Open!'
+        if (isDeliveranceLive) return 'Deliverance Academy is Now Live!'
+        return title
+    }
+
+    // Badge label
+    const getLiveBadge = () => {
+        if (isStoreLive) return 'LIVE NOW'
+        if (isDeliveranceLive) return 'LIVE NOW'
+        return ''
     }
 
     return (
@@ -92,17 +117,17 @@ const OpeningSoonModal = ({ title, onClose }) => {
 
                         {/* Title */}
                         <h3 className="text-2xl font-serif font-bold text-church-blue">
-                            {isStoreLive ? 'IGM Store is Now Open!' : title}
+                            {getDisplayTitle()}
                         </h3>
 
                         {/* Gold divider */}
                         <div className="w-16 h-0.5 bg-church-gold mx-auto my-4" />
 
-                        {/* Live badge for Store */}
-                        {isStoreLive && (
+                        {/* Live badge for live items */}
+                        {isLive && (
                             <div className="inline-flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">
                                 <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                                LIVE NOW
+                                {getLiveBadge()}
                             </div>
                         )}
 
@@ -112,7 +137,7 @@ const OpeningSoonModal = ({ title, onClose }) => {
                         </p>
 
                         {/* Prayer hands icon (only for coming soon items) */}
-                        {!isStoreLive && (
+                        {!isLive && (
                             <div className="mt-6 flex items-center justify-center gap-2 text-xs text-church-gold/60">
                                 <FaPray />
                                 <span>May the Lord continue to bless you</span>
@@ -138,8 +163,26 @@ const OpeningSoonModal = ({ title, onClose }) => {
                             </div>
                         )}
 
-                        {/* CTA button — changes based on Store status */}
-                        {isStoreLive ? (
+                        {/* Feature highlights for Deliverance Academy */}
+                        {isDeliveranceLive && (
+                            <div className="mt-5 grid grid-cols-3 gap-2 text-xs">
+                                <div className="bg-church-cream/60 rounded-lg py-2 px-1">
+                                    <div className="text-lg">✝️</div>
+                                    <p className="text-church-blue/70 font-medium mt-1">Deliverance</p>
+                                </div>
+                                <div className="bg-church-cream/60 rounded-lg py-2 px-1">
+                                    <div className="text-lg">📖</div>
+                                    <p className="text-church-blue/70 font-medium mt-1">Training</p>
+                                </div>
+                                <div className="bg-church-cream/60 rounded-lg py-2 px-1">
+                                    <div className="text-lg">🙏</div>
+                                    <p className="text-church-blue/70 font-medium mt-1">Equipping</p>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* CTA button — changes based on live status */}
+                        {isStoreLive && (
                             <button
                                 onClick={handleStoreClick}
                                 className="mt-6 inline-flex items-center gap-2 px-8 py-3 bg-church-gold text-white font-semibold rounded-full hover:bg-church-gold-dark transition-all duration-300 shadow-lg hover:shadow-church-gold/30 text-sm group"
@@ -148,7 +191,19 @@ const OpeningSoonModal = ({ title, onClose }) => {
                                 Visit the Store
                                 <FaExternalLinkAlt className="text-xs group-hover:translate-x-1 transition-transform" />
                             </button>
-                        ) : (
+                        )}
+
+                        {isDeliveranceLive && (
+                            <button
+                                onClick={handleDeliveranceClick}
+                                className="mt-6 inline-flex items-center gap-2 px-8 py-3 bg-church-gold text-white font-semibold rounded-full hover:bg-church-gold-dark transition-all duration-300 shadow-lg hover:shadow-church-gold/30 text-sm group"
+                            >
+                                ✝️ Register Today
+                                <FaExternalLinkAlt className="text-xs group-hover:translate-x-1 transition-transform" />
+                            </button>
+                        )}
+
+                        {!isLive && (
                             <button
                                 onClick={onClose}
                                 className="mt-6 px-8 py-2.5 bg-church-gold text-white font-semibold rounded-full hover:bg-church-gold-dark transition-all duration-300 shadow-lg hover:shadow-church-gold/30 text-sm"

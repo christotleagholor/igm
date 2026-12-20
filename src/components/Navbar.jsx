@@ -5,7 +5,7 @@ import {
 } from 'react-icons/fa'
 
 // ✅ Import your logo here – adjust the path if needed
-import logo from '../assets/logo.jpg'  
+import logo from '../assets/logo2.png'  
 
 const Navbar = ({ openModal }) => {
     const [isOpen, setIsOpen] = useState(false)
@@ -230,7 +230,7 @@ const Navbar = ({ openModal }) => {
                             <FaPhone className="text-church-gold" /> 0803 663 8190
                         </a>
                         <a href="mailto:inspirationgraceministry@gmail.com" className="flex items-center gap-3 text-white/60 hover:text-church-gold text-sm transition-colors">
-                            <FaEnvelope className="text-church-gold" /> inspirationgraceministry@gmail.com
+                            <FaEnvelope className="text-church-gold" /> inspirationgraceministryph@gmail.com
                         </a>
                     </div>
                 </div>

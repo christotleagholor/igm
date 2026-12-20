@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { FaArrowRight, FaBuilding, FaChurch, FaHands, FaPray, FaCross } from 'react-icons/fa'
+import church from '../assets/building.jpg'  
 
 const NewSite = () => {
     useEffect(() => {
@@ -55,7 +56,7 @@ const NewSite = () => {
                 >
                     <div className="relative w-full aspect-[16/9] md:aspect-[21/9] bg-church-blue/50">
                         <img
-                            src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1400&h=600&fit=crop&crop=center"
+                            src={church}
                             alt="IGM Permanent Site - See What God Has Done"
                             className="w-full h-full object-cover"
                             loading="lazy"

@@ -78,7 +78,7 @@ const Hero = () => {
                     </p>
 
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm text-white/60">
-                        <span>📍 No.7 2nd Close, By Iboloji Estate, Rumuigbo, Port Harcourt</span>
+                        <span>📍 No. 7 Iboloji housing Estate Road, Rumuigbo, Opposit MCC, Port Harcourt Rivers State, Nigeria</span>
                         <span className="hidden sm:inline">•</span>
                         <span>📞 07070043359</span>
                     </div>

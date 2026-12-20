@@ -24,17 +24,17 @@ const Events = () => {
     const weeklyEvents = [
         {
             day: 'Wednesday',
-            time: '10:00 AM',
-            title: 'Mid-Week Service',
-            description: 'A powerful time of prayer, Bible study, and fellowship. Come and be refreshed in the Spirit.',
+            time: '9:00 AM',
+            title: 'Counselling',
+            description: 'A Special Day to meet with the Apostle one-on-one.',
             icon: FaPray,
             color: 'gold',
         },
         {
             day: 'Sunday',
-            time: '5:00 PM',
-            title: 'Sunday Worship & Counselling',
-            description: 'Main worship service with powerful preaching and prophetic ministry. Counselling sessions available after service.',
+            time: '4:00 PM',
+            title: 'Worship Service',
+            description: 'Main worship service with powerful preaching and prophetic ministry.',
             icon: FaChurch,
             color: 'blue',
         },
@@ -42,18 +42,8 @@ const Events = () => {
 
     const upcomingEvents = [
         {
-            title: 'Annual Retreat 2026',
-            date: 'Coming Soon',
-            description: 'A life-changing retreat at our new permanent site. Register now!',
-        },
-        {
-            title: 'Deliverance Conference',
-            date: 'Coming Soon',
-            description: '3 days of deliverance, healing, and breakthrough.',
-        },
-        {
             title: 'Community Outreach',
-            date: 'Monthly',
+            date: 'Periodically',
             description: 'Serving our community with food, clothing, and the love of Christ.',
         },
     ]
@@ -173,7 +163,7 @@ const Events = () => {
                     className="mt-8 text-center text-church-blue/60 text-sm"
                 >
                     <FaMapMarkerAlt className="inline mr-2 text-church-gold" />
-                    No. 3 Church Street, Ibolaji, Port Harcourt, Rivers State
+                    No. 7 Iboloji housing Estate Road, Rumuigbo, Opposit MCC, Port Harcourt Rivers State, Nigeria
                 </motion.div>
             </div>
         </section>

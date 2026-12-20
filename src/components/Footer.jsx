@@ -1,6 +1,6 @@
 import React from 'react'
 import { FaChurch, FaHeart, FaCross, FaArrowUp } from 'react-icons/fa'
-import logo from '../assets/logo.jpg'  
+import logo from '../assets/logo2.png'  
 
 const Footer = () => {
     const scrollToTop = () => {
@@ -40,7 +40,7 @@ const Footer = () => {
                                             </div>
                                         </a>
                         <p className="text-sm text-white/50 max-w-xs leading-relaxed">
-                            A Pentecostal church devoted to worship, healing, and transformation
+                            A Pentecostal church devoted to worship, healing, deliverance and transformation
                             through the power of the Holy Spirit.
                         </p>
                         <div className="flex items-center gap-2 mt-4 text-xs text-white/40">
@@ -79,7 +79,8 @@ const Footer = () => {
                             Visit Us
                         </h4>
                         <p className="text-sm text-white/50 leading-relaxed">
-                            No. 3 Church Street, Ibolaji,<br />
+                            No. 7 Iboloji housing Estate Road,<br />
+                            Rumuigbo, Opposit MCC,<br />
                             Port Harcourt, Rivers State,<br />
                             Nigeria
                         </p>
@@ -88,7 +89,7 @@ const Footer = () => {
                                 📞 07070043359, 09058609746
                             </a>
                             <a href="mailto:inspirationgraceministry@gmail.com" className="hover:text-church-gold transition-colors">
-                                ✉️ info@inspirationgraceministry.com
+                                ✉️ inspirationgraceministryph@gmail.com
                             </a>
                         </div>
                     </div>

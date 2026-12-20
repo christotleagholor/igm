@@ -50,13 +50,13 @@ const Contact = () => {
         setIsSubmitted(true)
         setTimeout(() => setIsSubmitted(false), 4000)
         setFormData({ name: '', email: '', message: '' })
-    }
+    }    
 
     const contactInfo = [
         {
             icon: FaMapMarkerAlt,
             label: 'Address',
-            value: 'No.7, 2nd Close, By Iboloji Estate, Rumuigbo, Port Harcourt, Rivers State, Nigeria',
+            value: 'No. 7 Iboloji housing Estate Road, Rumuigbo, Opposit MCC, Port Harcourt Rivers State, Nigeria',
             link: 'https://maps.google.com/?q=No.+3+Church+Street+Ibolaji+Port+Harcourt',
         },
         {
@@ -74,19 +74,19 @@ const Contact = () => {
         {
             icon: FaEnvelope,
             label: 'Email',
-            value: 'info@inspirationgraceministry.com',
-            link: 'mailto:info@inspirationgraceministry.com',
+            value: 'inspirationgraceministryph@gmail.com',
+            link: 'mailto:inspirationgraceministryph@gmail.com',
         },
         {
             icon: FaClock,
             label: 'Service Hours',
-            value: 'Wed 10:00 AM • Sun 5:00 PM',
+            value: 'Wed - Counselling - 9:00 AM • Sun - Service - 4:00 PM',
             link: null,
         },
     ]
 
     const socialLinks = [
-        { icon: FaFacebook, label: 'Facebook', href: '#' },
+        { icon: FaFacebook, label: 'Facebook', href: 'https://www.facebook.com/inspirationgraceministry/' },
         { icon: FaInstagram, label: 'Instagram', href: '#' },
         { icon: FaYoutube, label: 'YouTube', href: '#' },
         { icon: FaTwitter, label: 'Twitter', href: '#' },

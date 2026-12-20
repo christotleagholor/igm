@@ -26,7 +26,7 @@ const About = () => {
 
     const stats = [
         { label: 'Years of Ministry', value: '15+' },
-        { label: 'Weekly Services', value: '5' },
+        { label: 'Weekly Services', value: '2' },
         { label: 'Community Outreach', value: '12' },
         { label: 'Missions Supported', value: '8' },
     ]
